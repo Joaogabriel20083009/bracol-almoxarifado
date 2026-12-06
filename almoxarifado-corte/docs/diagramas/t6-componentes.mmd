@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph FE[Frontend - public/]
+    IDX[index.html]
+    APP[app.js<br/>telas e cálculos]
+    GR[graficos.js]
+    CT[conta.js<br/>login, menu, perfil, impressão]
+    US[usuarios.js<br/>gestão de contas]
+    UI[ui.js<br/>componentes comuns]
+    CSS[style.css, graficos.css, conta.css]
+    IDX --> APP & GR & CT & CSS
+    APP --> UI
+    CT --> UI
+    CT --> US
+    US --> UI
+  end
+  subgraph BE[Backend]
+    API[api/index.js<br/>adaptador do banco]
+    AUTH[lib/auth.js<br/>autenticação, permissões, usuários]
+    DOM[lib/app.js<br/>materiais, motivos, lançamentos]
+    SEED[lib/seed.js<br/>carga inicial]
+    API --> AUTH --> DOM --> SEED
+  end
+  NEON[(Neon PostgreSQL)]
+  APP & GR & CT & US -- fetch /api --> API
+  API -- "@neondatabase/serverless" --> NEON

@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor U as Usuário
+  participant N as Navegador
+  participant A as API
+  participant D as Neon
+  N->>A: GET /api?r=dados
+  A->>D: materiais, motivos, lançamentos, fotos dos autores
+  D-->>A: Registros
+  A-->>N: JSON
+  U->>N: Escolhe período e filtros
+  N->>N: Filtra, agrupa e calcula valores
+  N-->>U: Tabelas e gráficos
+  U->>N: Imprimir / PDF
+  N->>N: Cabeçalho e CSS de impressão
+  N-->>U: Diálogo de impressão do navegador

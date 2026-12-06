@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor U as Usuário
+  participant N as Navegador
+  participant A as API (auth.js)
+  participant D as Neon
+  U->>N: Login e senha
+  N->>A: POST /api?r=login
+  A->>D: Busca usuário
+  D-->>A: Usuário e bloqueio
+  alt Credenciais válidas
+    A->>D: Zera falhas, limpa sessões vencidas, grava hash do token
+    A-->>N: 200 + cookie sessao (12 h)
+    N->>N: Recarrega a página
+    N->>A: GET eu e GET dados (cookie)
+    A->>D: Valida sessão e lê dados
+    A-->>N: Perfil e dados
+  else Inválidas ou bloqueado
+    A->>D: Conta a falha
+    A-->>N: 401 ou 429
+  end

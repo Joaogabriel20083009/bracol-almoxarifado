@@ -1,0 +1,9 @@
+flowchart TD
+  A([Tela com os dados filtrados]) --> B[Botão PDF ou Imprimir / PDF]
+  B --> C[window.print do navegador]
+  C --> D[Antes de imprimir: cabeçalho com logo, data, hora e usuário]
+  D --> E[CSS de impressão esconde menus e botões e usa tema claro]
+  E --> F{Destino escolhido pelo usuário}
+  F -- Salvar como PDF --> G([Arquivo PDF])
+  F -- Impressora --> H([Papel])
+  X[Exportação para Excel: removida a pedido do cliente. Não existe no sistema] -.-> A

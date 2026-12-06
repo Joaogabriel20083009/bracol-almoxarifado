@@ -1,0 +1,19 @@
+flowchart TD
+  A([Requisição à API]) --> B{Rota pública? fundo ou login}
+  B -- Sim --> OK([Processa])
+  B -- Não --> C{Sessão válida e usuário ativo?}
+  C -- Não --> X[401]
+  C -- Sim --> D{Própria conta? eu, senha, sair}
+  D -- Sim --> OK
+  D -- Não --> E{usuarios ou config?}
+  E -- Sim --> F{Administrador?}
+  F -- Sim --> OK
+  F -- Não --> Y[403]
+  E -- Não --> G{GET dados?}
+  G -- Sim --> OK
+  G -- Não --> H{Nível}
+  H -- Administrador --> OK
+  H -- Operador --> I{Novo lançamento ou novo material?}
+  I -- Sim --> OK
+  I -- Não --> Y
+  H -- Leitor --> Y

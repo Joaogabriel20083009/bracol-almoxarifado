@@ -1,0 +1,22 @@
+flowchart LR
+  LE([Usuário Comum])
+  OP([Operador])
+  AD([Administrador])
+  subgraph S[Sistema de almoxarifado]
+    U1(Entrar e sair)
+    U2(Consultar resumo, lançamentos, relatório e cadastros)
+    U3(Imprimir ou salvar PDF)
+    U4(Editar perfil, preferências, acessibilidade e senha)
+    U5(Registrar lançamento)
+    U6(Cadastrar material novo)
+    U7(Editar e excluir lançamentos)
+    U8(Editar e excluir materiais)
+    U9(Manter motivos)
+    U10(Gerir usuários)
+    U11(Trocar imagem da tela de login)
+  end
+  LE --- U1 & U2 & U3 & U4
+  OP -. herda .-> LE
+  OP --- U5 & U6
+  AD -. herda .-> OP
+  AD --- U7 & U8 & U9 & U10 & U11

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>Bracol · Almoxarifado</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/graficos.css">
+<link rel="stylesheet" href="/conta.css">
+</head>
+<body>
+<form id="login" class="login" hidden>
+  <div class="card">
+    <img src="/logo.png" alt="Bracol" class="logo-g">
+    <p class="sub">Almoxarifado do Corte · Perdas e processo</p>
+    <label>Login<input name="usuario" autocomplete="username" autocapitalize="none" required></label>
+    <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+    <p class="erro" role="alert"></p>
+    <button class="btn">Entrar</button>
+  </div>
+</form>
+<div id="app" hidden>
+  <header>
+    <div class="topo">
+      <img src="/logo.png" alt="Bracol" class="logo">
+      <span class="sub marca">Almoxarifado do Corte</span>
+      <div id="barra"></div>
+    </div>
+    <nav>
+      <button data-aba="resumo">Resumo</button>
+      <button data-aba="lancamentos">Lançamentos</button>
+      <button data-aba="relatorio">Relatório</button>
+      <button data-aba="cadastro">Cadastro</button>
+      <button data-aba="motivos">Motivos</button>
+    </nav>
+  </header>
+  <main></main>
+</div>
+<footer>Desenvolvido por <strong>João Gabriel Marcelino dos Santos</strong></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" type="module"></script>
+<script src="/graficos.js" type="module"></script>
+<script src="/conta.js" type="module"></script>
+</body>
+</html>

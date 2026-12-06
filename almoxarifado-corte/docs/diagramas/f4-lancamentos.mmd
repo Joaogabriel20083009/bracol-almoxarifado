@@ -1,0 +1,14 @@
+flowchart TD
+  A([Tela Lançamentos]) --> B[Data, código, quantidade, motivo, departamento, sessão]
+  B --> C[Prévia mostra material, custo e valor]
+  C --> D[Salvar]
+  D --> E{Permissão no servidor}
+  E -- Leitor --> X[403]
+  E -- Operador editando --> X
+  E -- Permitido --> F{Data e números válidos e material existe?}
+  F -- Não --> Y[Mostra o erro]
+  F -- Sim --> G{Registro novo?}
+  G -- Sim --> H[Insere com autor e data de criação]
+  G -- Não: admin --> I[Atualiza e registra quem alterou]
+  H --> J[Recarrega os dados e mantém data, depto, sessão e motivo]
+  I --> J

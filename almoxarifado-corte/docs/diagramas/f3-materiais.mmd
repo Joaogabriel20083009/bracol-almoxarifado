@@ -1,0 +1,15 @@
+flowchart TD
+  A([Tela Cadastro]) --> B{Ação}
+  B -- Novo --> C[Código, grupo, subgrupo, descrição, custo]
+  B -- Editar: só admin --> D[Altera tudo menos o código]
+  B -- Excluir: só admin --> E{Material tem lançamentos?}
+  C --> F{Perfil admin ou operador?}
+  F -- Não --> X[403]
+  F -- Sim --> G{Dados válidos?}
+  G -- Não --> Y[Mostra o erro]
+  G -- Sim --> H{Código já existe?}
+  H -- Sim --> I[Recusa o cadastro]
+  H -- Não --> J[Grava o material]
+  D --> K[Grava. O novo custo vale também para lançamentos antigos]
+  E -- Sim --> L[Exclusão recusada]
+  E -- Não --> M[Confirma e exclui]

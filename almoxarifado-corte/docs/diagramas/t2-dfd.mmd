@@ -1,0 +1,44 @@
+flowchart TB
+  AD[Administrador]
+  OP[Operador]
+  LE[Usuário Comum]
+  P1((1. Autenticar))
+  P2((2. Gerir usuários e ajustes))
+  P3((3. Manter cadastros))
+  P4((4. Registrar lançamentos))
+  P5((5. Consultar e imprimir))
+  P6((6. Preferências e senha))
+  D1[(D1 usuarios)]
+  D2[(D2 sessoes)]
+  D3[(D3 materiais)]
+  D4[(D4 motivos)]
+  D5[(D5 lancamentos)]
+  D6[(D6 arquivos)]
+  AD -- credenciais --> P1
+  OP -- credenciais --> P1
+  LE -- credenciais --> P1
+  P1 <--> D1
+  P1 <--> D2
+  AD -- contas e imagem de login --> P2
+  P2 <--> D1
+  P2 --> D2
+  P2 --> D6
+  D6 -- imagem de fundo --> P1
+  AD -- materiais e motivos --> P3
+  OP -- novos materiais --> P3
+  P3 <--> D3
+  P3 <--> D4
+  P3 -- renomeia motivo --> D5
+  AD -- criar, editar, excluir --> P4
+  OP -- criar --> P4
+  D3 -- valida código --> P4
+  P4 --> D5
+  D3 --> P5
+  D4 --> P5
+  D5 --> P5
+  D1 -- fotos dos autores --> P5
+  P5 -- telas e PDF --> LE
+  P5 -- telas e PDF --> OP
+  P5 -- telas e PDF --> AD
+  AD & OP & LE -- perfil, tema, fonte, senha --> P6
+  P6 --> D1

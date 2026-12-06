@@ -1,0 +1,13 @@
+flowchart TD
+  A([Usuário autenticado]) --> B[Navegador carrega GET dados]
+  B --> C{Tela}
+  C -- Resumo --> D[Indicadores, rankings e gráficos]
+  C -- Lançamentos --> E[Lista com busca e período]
+  C -- Relatório --> F[Totais por material e subtotais por subgrupo]
+  D --> G[Filtro de período]
+  E --> G
+  F --> G
+  F --> H[Limite de alerta e opção de todos os materiais]
+  G --> I[Cálculo no navegador: valor = quantidade x custo atual]
+  H --> I
+  I --> J([Resultado na tela])

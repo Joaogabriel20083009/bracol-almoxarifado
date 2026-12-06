@@ -1,0 +1,19 @@
+flowchart TD
+  A([Administrador abre Usuários e ajustes]) --> B{Ação}
+  B -- Criar --> C[Nome, login, senha, nível, conta ativa]
+  B -- Editar --> D[Seleciona o usuário]
+  B -- Excluir --> E{Alvo é administrador?}
+  C --> F{Login único e senha com 8 a 100 caracteres?}
+  F -- Não --> X[Mostra o erro]
+  F -- Sim --> G[Grava com senha em hash]
+  D --> H{É a própria conta?}
+  H -- Sim --> I[Não permite rebaixar, desativar nem trocar a senha aqui]
+  H -- Não --> J[Atualiza os dados]
+  J --> K{Nova senha ou conta desativada?}
+  K -- Sim --> L[Encerra as sessões do usuário]
+  K -- Não --> M([Fim])
+  I --> M
+  L --> M
+  G --> M
+  E -- Sim --> N[Recusa: trocar o nível antes]
+  E -- Não --> O[Confirma e exclui. Lançamentos mantêm o nome] --> M

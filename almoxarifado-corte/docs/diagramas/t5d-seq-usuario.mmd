@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor AD as Administrador
+  participant N as Navegador (usuarios.js)
+  participant A as auth.js
+  participant D as Neon
+  AD->>N: Salva a conta
+  N->>A: POST /api?r=usuarios
+  A->>D: Valida sessão (nível admin)
+  A->>D: Confere login único
+  A->>A: Gera hash scrypt da senha
+  A->>D: INSERT ou UPDATE em usuarios
+  opt Senha redefinida ou conta desativada
+    A->>D: Apaga sessões do usuário
+  end
+  A-->>N: ok
+  N->>A: GET usuarios
+  A-->>N: Lista atualizada

@@ -1,0 +1,12 @@
+{
+  "name": "bracol-almoxarifado",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "dev": "node --env-file=.env scripts/dev.mjs",
+    "check": "node scripts/verificar.mjs"
+  },
+  "dependencies": { "@neondatabase/serverless": "^1.0.0" }
+}

@@ -1,0 +1,12 @@
+flowchart LR
+  U([Usuários: navegador no celular ou computador])
+  subgraph V[Vercel]
+    S[Arquivos estáticos<br/>public/]
+    F[Função serverless Node.js 22<br/>api/index.js]
+    L[lib/auth.js: sessão e permissão<br/>lib/app.js: regras e dados]
+    F --> L
+  end
+  DB[(Neon PostgreSQL)]
+  U -- HTTPS: HTML, CSS, JS --> S
+  U -- HTTPS: JSON em /api?r=rota + cookie --> F
+  L -- SQL via @neondatabase/serverless --> DB

@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor U as Operador ou Admin
+  participant N as Navegador (app.js)
+  participant A as auth.js
+  participant R as app.js (servidor)
+  participant D as Neon
+  U->>N: Preenche e salva
+  N->>A: POST /api?r=lancamento
+  A->>D: Valida sessão
+  A->>A: podeGravar(nível, rota, corpo)
+  alt Sem permissão
+    A-->>N: 403
+  else Permitido
+    A->>R: executar()
+    R->>D: Confere se o material existe
+    R->>D: INSERT (autor) ou UPDATE (editor)
+    R-->>N: ok
+    N->>A: GET dados
+    A-->>N: Dados atualizados
+    N-->>U: Aviso "Lançamento salvo"
+  end

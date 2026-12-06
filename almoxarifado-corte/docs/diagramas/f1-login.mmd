@@ -1,0 +1,13 @@
+flowchart TD
+  A([Abrir o sistema]) --> B{GET eu: há sessão válida?}
+  B -- Sim --> H[Abre a tela inicial preferida]
+  B -- Não --> C[Tela de login]
+  C --> D[Envia login e senha]
+  D --> E{Login admin, senha igual a APP_PASSWORD e nenhum usuário?}
+  E -- Sim --> F[Cria o primeiro administrador] --> G
+  E -- Não --> G{Conta bloqueada?}
+  G -- Sim --> X[429: aguardar 15 minutos]
+  G -- Não --> I{Usuário ativo e senha correta?}
+  I -- Não --> J[Conta a falha. Na 8ª, bloqueia 15 min] --> K[401: login ou senha incorretos]
+  I -- Sim --> L[Cria sessão de 12 h e cookie HttpOnly] --> H
+  H --> M([Sair: apaga a sessão e o cookie])

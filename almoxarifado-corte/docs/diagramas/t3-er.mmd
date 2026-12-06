@@ -1,0 +1,56 @@
+erDiagram
+  materiais ||--o{ lancamentos : "codigo (FK)"
+  usuarios ||--o{ sessoes : "usuario_id (FK, cascade)"
+  usuarios |o..o{ lancamentos : "criado_por (logico, sem FK)"
+  motivos |o..o{ lancamentos : "motivo (logico, sem FK)"
+  materiais {
+    bigint codigo PK
+    int grupo
+    int subgrupo
+    text descricao
+    numeric custo
+  }
+  motivos {
+    text nome PK
+  }
+  lancamentos {
+    serial id PK
+    date data
+    bigint codigo FK
+    numeric qtd
+    text motivo
+    int depto
+    int sessao
+    timestamptz criado_em
+    int criado_por
+    text criado_por_nome
+    text alterado_por_nome
+    timestamptz alterado_em
+  }
+  usuarios {
+    serial id PK
+    text nome
+    text login UK
+    text senha
+    text papel
+    boolean ativo
+    text foto
+    text tema
+    int fonte
+    int falhas
+    timestamptz bloqueado_ate
+    text aba_inicial
+    boolean sem_animacao
+  }
+  sessoes {
+    text token PK
+    int usuario_id FK
+    timestamptz expira
+  }
+  arquivos {
+    text chave PK
+    text dados
+  }
+  meta {
+    text chave PK
+  }
